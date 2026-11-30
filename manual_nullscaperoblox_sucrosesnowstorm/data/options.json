@@ -138,14 +138,14 @@
         },
         "randomize fast track": {
             "description": [
-                "Adds 'Progressive Fast Track' item(s). 'Fast Track Only' adds one copy, 'All' adds two. See Item Codex for more info."
+                "Adds 'Progressive Fast Track' item(s). 'Fast Track Only' adds one copy, 'Full' adds two. See Item Codex for more info."
             ],
             "display_name": "Randomize Fast Track",
             "type": "Choice",
             "values": {
-                "None": 0,
+                "Disabled": 0,
                 "Fast Track Only": 1,
-                "All": 2
+                "Full": 2
             },
             "default": 0
         },
