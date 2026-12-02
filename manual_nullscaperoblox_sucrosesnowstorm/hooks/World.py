@@ -56,7 +56,7 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
 
     if not get_option_value(multiworld, player, "allow_celestial_practice") and get_option_value(multiworld, player, "goal") == 3:
         logging.info("Allow Celestial Practice is disabled, but Goal is set to Celestial (Through Practice). Automatically enabling Allow Celestial Practice.")
-        multiworld.worlds[player].options.allow_celestial_practice.value = True
+        multiworld.worlds[player].options.allow_celestial_practice = True
 
     if len(excluded) > 3 and (not get_option_value(multiworld, player, "ostsanity") and not get_option_value(multiworld, player, "cursanity")):
         raise OptionError(f"As it currently stands, You cannot exclude more than 3 classes, without any Sanity Options enabled. Either enable some Sanity Options, or include more classes")
@@ -106,6 +106,18 @@ def after_create_regions(world: World, multiworld: MultiWorld, player: int):
 
     if get_option_value(multiworld, player, "goal") == 3 or get_option_value(multiworld, player, "goal") == 4:  # Celestial goal. Remove the base Location
         locationNamesToRemove.append("Defeat The Celestial")
+
+    if not get_option_value(multiworld, player, "celestial_quests"):
+          # Celestial goal. Remove the base Location
+        locationNamesToRemove.append("Abilityless BITTER")
+        locationNamesToRemove.append("Abilityless CEASE")
+        locationNamesToRemove.append("Abilityless FUTILE")
+        locationNamesToRemove.append("Eye Of The Cutter")
+        locationNamesToRemove.append("Frankly I Feel Like You Should ALWAYS Be Panicking Here But I Suppose This Will Have To Be Good Enough")
+        locationNamesToRemove.append("High-Five The Celestial")
+        locationNamesToRemove.append("Pierce The Void")
+        locationNamesToRemove.append("Seamine Boost")
+        locationNamesToRemove.append("Shoot The Moon")
 
     for region in multiworld.regions:
         if region.player == player:
