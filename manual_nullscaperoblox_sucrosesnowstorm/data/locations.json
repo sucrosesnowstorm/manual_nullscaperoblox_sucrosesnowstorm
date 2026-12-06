@@ -112,42 +112,14 @@
       "requires": "|Progressive Ungate Levels:2| AND {hasUpgrade(Subspacial Barrier)}"
     },
     {
-      "name": "5 Temporary Curses",
+      "name": "4 Temporary Curses",
       "category": [
         "Any"
       ],
       "requires": "(  |Progressive Ungate Levels| AND {hasUpgrade(Medal)}  )  OR  |Progressive Ungate Levels:2|"
     },
     {
-      "name": "Wish For Avarice/Wish For Life",
-      "category": [
-        "Any"
-      ],
-      "requires": "|Progressive Ungate Levels|"
-    },
-    {
-      "name": "Wish For Safety",
-      "category": [
-        "Any"
-      ],
-      "requires": "|Progressive Ungate Levels|"
-    },
-    {
-      "name": "Wish For Prosperity",
-      "category": [
-        "Any"
-      ],
-      "requires": "|Progressive Ungate Levels|"
-    },
-    {
-      "name": "Wish For Infinity",
-      "category": [
-        "Any"
-      ],
-      "requires": "|Progressive Ungate Levels|"
-    },
-    {
-      "name": "Wish For Luck",
+      "name": "Enrage A Guardian",
       "category": [
         "Any"
       ],
@@ -282,14 +254,6 @@
       "requires": "|Charger Class| AND |Progressive Ungate Levels:2|"
     },
     {
-      "name": "Abilityless Level (Level 3+) [Charger]",
-      "category": [
-        "Charger",
-        "Charger Class Things"
-      ],
-      "requires": "|Charger Class| "
-    },
-    {
       "name": "Reach Level 5 [Diver]",
       "category": [
         "Diver",
@@ -416,14 +380,6 @@
         "Diver Class Things"
       ],
       "requires": "|Diver Class| AND |Progressive Ungate Levels| AND {hasUpgrade(Grapple Points)}"
-    },
-    {
-      "name": "Abilityless Level (Level 3+) [Diver]",
-      "category": [
-        "Diver",
-        "Diver Class Things"
-      ],
-      "requires": "|Diver Class| "
     },
     {
       "name": "Reach Level 5 [Spirit]",
@@ -554,14 +510,6 @@
       "requires": "|Spirit Class| AND |Progressive Ungate Levels|"
     },
     {
-      "name": "Abilityless Level (Level 3+) [Spirit]",
-      "category": [
-        "Spirit",
-        "Spirit Class Things"
-      ],
-      "requires": "|Spirit Class| "
-    },
-    {
       "name": "Reach Level 5 [Grappler]",
       "category": [
         "Grappler",
@@ -690,14 +638,6 @@
       "requires": "|Grappler Class| AND |Progressive Ungate Levels|"
     },
     {
-      "name": "Abilityless Level (Level 3+) [Grappler]",
-      "category": [
-        "Grappler",
-        "Grappler Class Things"
-      ],
-      "requires": "|Grappler Class| "
-    },
-    {
       "name": "Reach Level 5 [Glider]",
       "category": [
         "Glider",
@@ -824,14 +764,6 @@
         "Glider Class Things"
       ],
       "requires": "|Glider Class| AND |Progressive Ungate Levels:2|"
-    },
-    {
-      "name": "Abilityless Level (Level 3+) [Glider]",
-      "category": [
-        "Glider",
-        "Glider Class Things"
-      ],
-      "requires": "|Glider Class| "
     },
     {
       "name": "Reach Level 5 [Prisoner]",

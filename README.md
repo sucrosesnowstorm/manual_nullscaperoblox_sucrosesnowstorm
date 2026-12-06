@@ -213,12 +213,8 @@ The goal is to reach a set "final level" (or defeat the Celestial) with a class 
 - ***Escape With Spare Subspacial Barrier***: Enter the beacon with a *Subspacial Barrier* that has yet to be used this level.
 - ***Seamine Curse***: Have an active curse affecting seamines.
 - ***Kolóna Curse***: Have an active Kolóna curse.
-- ***Wish For Avarice/Wish For Life***: Use an Altar of Wishes to activate an Altar of Purgatory with no downside.
-- ***Wish For Safety***: Use an Altar of Wishes to activate an Altar of Protection with no downside.
-- ***Wish For Prosperity***: Use an Altar of Wishes to activate an Altar of Curses with no downside.
-- ***Wish For Infinity***: Use an Altar of Wishes to activate an Altar of Reroll with no downside.
-- ***Wish For Luck***: Consume a wish (from Altar of Wishes) activating an Altar of Chance.
-- ***5 Temporary Curses***: Have 5 active temporary curses.</br>
+- ***4 Temporary Curses***: Have 4 active temporary curses.
+- ***Enrage A Guardian***: Activate Altar of Passage (or have *Vandalism*) while a Guardian is present in the level.</br>
 
 ### <ins>*Each Class*</ins>
 ###### Exists as identical quests that must be checked as each class individually.
@@ -234,8 +230,7 @@ The goal is to reach a set "final level" (or defeat the Celestial) with a class 
 - ***Altar of Purgatory***: Activate an Altar of Purgatory.
 - ***Reach Level 13***: Enter the Level 13 intermission.
 - ***Overtuned***: Be afflicted with *Overtuned*. There are multiple sources, including ringing a Bell 3 times in succession.
-- ***Dance With Mart***: Emote near a Mart, causing it to dance.
-- ***Abilityless Level (Level 3+)***: Complete a level (past 2) without ever using your ability. *Prisoner* and *Wanted* class don't have this check.<br/>
+- ***Dance With Mart***: Emote near a Mart, causing it to dance.<br/>
 
 ### <ins>*Charger Class*</ins>
 
