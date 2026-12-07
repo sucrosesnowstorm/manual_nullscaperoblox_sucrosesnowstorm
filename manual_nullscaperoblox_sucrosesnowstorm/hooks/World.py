@@ -118,6 +118,7 @@ def after_create_regions(world: World, multiworld: MultiWorld, player: int):
         locationNamesToRemove.append("Pierce The Void")
         locationNamesToRemove.append("Seamine Boost")
         locationNamesToRemove.append("Shoot The Moon")
+        locationNamesToRemove.append("Defeat The Celestial")
 
     for region in multiworld.regions:
         if region.player == player:
