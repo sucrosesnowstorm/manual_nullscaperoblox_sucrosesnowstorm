@@ -109,7 +109,7 @@
       "category": [
         "Any"
       ],
-      "requires": "|Progressive Ungate Levels:2| AND {hasUpgrade(Subspacial Barrier)}"
+      "requires": "(|Progressive Ungate Levels:2| AND {hasUpgrade(Subspacial Barrier)} AND |Extra Upgrade Stack:2|) OR (|Progressive Ungate Levels:3| AND {hasCasual()})"
     },
     {
       "name": "4 Temporary Curses",

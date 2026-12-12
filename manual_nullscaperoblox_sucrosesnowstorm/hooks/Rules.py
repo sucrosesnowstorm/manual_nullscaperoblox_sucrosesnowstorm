@@ -67,6 +67,14 @@ def rootsReq(world: World, state: CollectionState, player: int):
 
     return False
 
+def hasCasual(world: World, state: CollectionState, player: int):
+    """Checks if the player can access casual difficulty."""
+    if is_option_enabled(world.multiworld, player, "randomize_lower_difficulty"):
+        if state.has("Progressive Lower Difficulty", player, 2):
+            return True
+        return False
+    return True
+
 def hasUpgrade(world: World, state: CollectionState, player: int, upgrade_name: str):
     """Checks if the player has a specific upgrade item."""
 
