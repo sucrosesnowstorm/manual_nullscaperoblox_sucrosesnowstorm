@@ -56,7 +56,7 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
 
     if not get_option_value(multiworld, player, "allow_celestial_practice") and get_option_value(multiworld, player, "goal") == 3:
         logging.info("Allow Celestial Practice is disabled, but Goal is set to Celestial (Through Practice). Automatically enabling Allow Celestial Practice.")
-        multiworld.worlds[player].options.allow_celestial_practice = True
+        multiworld.worlds[player].options.allow_celestial_practice.value = 1
 
     if len(excluded) > 3 and (not get_option_value(multiworld, player, "ostsanity") and not get_option_value(multiworld, player, "cursanity")):
         raise OptionError(f"As it currently stands, You cannot exclude more than 3 classes, without any Sanity Options enabled. Either enable some Sanity Options, or include more classes")
