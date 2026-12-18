@@ -1,7 +1,7 @@
 # Object classes from AP core, to represent an entire MultiWorld and this individual World that's part of it
 from typing import Any
 from worlds.AutoWorld import World
-from BaseClasses import MultiWorld, CollectionState, Item
+from BaseClasses import MultiWorld, CollectionState, Item, ItemClassification
 from Options import OptionError
 
 # Object classes from Manual -- extending AP core -- representing items and locations that are used in generation
@@ -44,11 +44,8 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
     This is the earliest hook called during generation, before anything else is done.
     Use it to check or modify incompatible options, or to set up variables for later use.
     """
-    all_classes = {"Prisoner", "Wanted", "Charger", "Diver", "Spirit", "Grappler", "Glider"}
     excluded = multiworld.worlds[player].options.class_exclude.value
 
-    if all_classes.issubset(excluded):
-        raise OptionError("You need at least one class included in logic")
 
     if get_option_value(multiworld, player, "blossom_fragments_total") < get_option_value(multiworld, player, "blossom_fragments_required"):
         multiworld.worlds[player].options.blossom_fragments_required.value = get_option_value(multiworld, player, "blossom_fragments_total")
@@ -180,6 +177,25 @@ def before_create_items_starting(item_pool: list, world: World, multiworld: Mult
     if existing_item:
         item_pool.remove(existing_item)
         multiworld.push_precollected(existing_item)
+
+    #This SHOULD, in theory, attempt to remove any excess FRAGMENT OF BLOSSOM items from the pool if there are too many progression items for the available locations.
+    location_count = len(multiworld.get_unfilled_locations(player=player))
+    removable = sum(1 for i in item_pool if ItemClassification.progression not in i.classification)
+    overflow = len(item_pool) - removable - location_count
+    if overflow > 0:
+        fragments = [i for i in item_pool if i.name == "FRAGMENT OF BLOSSOM"]
+        to_cut = min(overflow, len(fragments))
+        for item in fragments[:to_cut]:
+            remove_specific_item(item_pool, item)
+        options = multiworld.worlds[player].options
+        options.blossom_fragments_total.value = max(0, options.blossom_fragments_total.value - to_cut)
+        if options.blossom_fragments_required.value > options.blossom_fragments_total.value:
+            options.blossom_fragments_required.value = options.blossom_fragments_total.value
+        logging.warning(f"Not enough locations for all progression items. Removed {to_cut} FRAGMENT OF BLOSSOM "
+                        f"(total now {options.blossom_fragments_total.value}, required {options.blossom_fragments_required.value}).")
+        if overflow > to_cut:
+            raise OptionError(f"Too many classes excluded for the enabled locations: {overflow - to_cut} progression items "
+                              f"still have nowhere to go. Include more classes or enable OSTsanity/Cursanity.")
 
     return item_pool
 
