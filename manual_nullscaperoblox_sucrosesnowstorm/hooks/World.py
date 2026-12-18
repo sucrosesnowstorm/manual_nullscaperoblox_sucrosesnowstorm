@@ -53,7 +53,7 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
 
     if not get_option_value(multiworld, player, "allow_celestial_practice") and get_option_value(multiworld, player, "goal") == 3:
         logging.info("Allow Celestial Practice is disabled, but Goal is set to Celestial (Through Practice). Automatically enabling Allow Celestial Practice.")
-        multiworld.worlds[player].options.allow_celestial_practice = True
+        multiworld.worlds[player].options.allow_celestial_practice.value = 1
 
     if len(excluded) > 3 and (not get_option_value(multiworld, player, "ostsanity") and not get_option_value(multiworld, player, "cursanity")):
         raise OptionError(f"As it currently stands, You cannot exclude more than 3 classes, without any Sanity Options enabled. Either enable some Sanity Options, or include more classes")
@@ -178,25 +178,6 @@ def before_create_items_starting(item_pool: list, world: World, multiworld: Mult
         item_pool.remove(existing_item)
         multiworld.push_precollected(existing_item)
 
-    #This SHOULD, in theory, attempt to remove any excess FRAGMENT OF BLOSSOM items from the pool if there are too many progression items for the available locations.
-    location_count = len(multiworld.get_unfilled_locations(player=player))
-    removable = sum(1 for i in item_pool if ItemClassification.progression not in i.classification)
-    overflow = len(item_pool) - removable - location_count
-    if overflow > 0:
-        fragments = [i for i in item_pool if i.name == "FRAGMENT OF BLOSSOM"]
-        to_cut = min(overflow, len(fragments))
-        for item in fragments[:to_cut]:
-            remove_specific_item(item_pool, item)
-        options = multiworld.worlds[player].options
-        options.blossom_fragments_total.value = max(0, options.blossom_fragments_total.value - to_cut)
-        if options.blossom_fragments_required.value > options.blossom_fragments_total.value:
-            options.blossom_fragments_required.value = options.blossom_fragments_total.value
-        logging.warning(f"Not enough locations for all progression items. Removed {to_cut} FRAGMENT OF BLOSSOM "
-                        f"(total now {options.blossom_fragments_total.value}, required {options.blossom_fragments_required.value}).")
-        if overflow > to_cut:
-            raise OptionError(f"Too many classes excluded for the enabled locations: {overflow - to_cut} progression items "
-                              f"still have nowhere to go. Include more classes or enable OSTsanity/Cursanity.")
-
     return item_pool
 
 # The item pool after starting items are processed but before filler is added, in case you want to see the raw item pool at that stage
@@ -255,6 +236,25 @@ def before_create_items_filler(item_pool: list, world: World, multiworld: MultiW
         item = next((i for i in item_pool if i.name == itemName), None)
         if item is not None:
             remove_specific_item(item_pool, item)
+
+    #This SHOULD, in theory, attempt to remove any excess FRAGMENT OF BLOSSOM items from the pool if there are too many progression items for the available locations.
+        location_count = len(multiworld.get_unfilled_locations(player=player))
+        removable = sum(1 for i in item_pool if ItemClassification.progression not in i.classification)
+        overflow = len(item_pool) - removable - location_count
+        if overflow > 0:
+            fragments = [i for i in item_pool if i.name == "FRAGMENT OF BLOSSOM"]
+            to_cut = min(overflow, len(fragments))
+            for item in fragments[:to_cut]:
+                remove_specific_item(item_pool, item)
+            options = multiworld.worlds[player].options
+            options.blossom_fragments_total.value = max(0, options.blossom_fragments_total.value - to_cut)
+            if options.blossom_fragments_required.value > options.blossom_fragments_total.value:
+                options.blossom_fragments_required.value = options.blossom_fragments_total.value
+            logging.warning(f"Not enough locations for all progression items. Removed {to_cut} FRAGMENT OF BLOSSOM "
+                            f"(total now {options.blossom_fragments_total.value}, required {options.blossom_fragments_required.value}).")
+            if overflow > to_cut:
+                raise OptionError(f"Too many classes excluded for the enabled locations: {overflow - to_cut} progression items "
+                                  f"still have nowhere to go. Include more classes or enable OSTsanity/Cursanity.")
 
     return item_pool
 
