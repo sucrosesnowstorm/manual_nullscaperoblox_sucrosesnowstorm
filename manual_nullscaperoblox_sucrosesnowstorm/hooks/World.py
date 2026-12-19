@@ -238,23 +238,24 @@ def before_create_items_filler(item_pool: list, world: World, multiworld: MultiW
             remove_specific_item(item_pool, item)
 
     #This SHOULD, in theory, attempt to remove any excess FRAGMENT OF BLOSSOM items from the pool if there are too many progression items for the available locations.
-        location_count = len(multiworld.get_unfilled_locations(player=player))
-        removable = sum(1 for i in item_pool if ItemClassification.progression not in i.classification)
-        overflow = len(item_pool) - removable - location_count
-        if overflow > 0:
-            fragments = [i for i in item_pool if i.name == "FRAGMENT OF BLOSSOM"]
-            to_cut = min(overflow, len(fragments))
-            for item in fragments[:to_cut]:
-                remove_specific_item(item_pool, item)
-            options = multiworld.worlds[player].options
-            options.blossom_fragments_total.value = max(0, options.blossom_fragments_total.value - to_cut)
-            if options.blossom_fragments_required.value > options.blossom_fragments_total.value:
-                options.blossom_fragments_required.value = options.blossom_fragments_total.value
-            logging.warning(f"Not enough locations for all progression items. Removed {to_cut} FRAGMENT OF BLOSSOM "
-                            f"(total now {options.blossom_fragments_total.value}, required {options.blossom_fragments_required.value}).")
-            if overflow > to_cut:
-                raise OptionError(f"Too many classes excluded for the enabled locations: {overflow - to_cut} progression items "
-                                  f"still have nowhere to go. Include more classes or enable OSTsanity/Cursanity.")
+    is_ut_regen = bool(getattr(multiworld, "re_gen_passthrough", {}).get(world.game))
+    location_count = len(multiworld.get_unfilled_locations(player=player))
+    removable = sum(1 for i in item_pool if ItemClassification.progression not in i.classification)
+    overflow = len(item_pool) - removable - location_count
+    if overflow > 0 and not is_ut_regen:
+        fragments = [i for i in item_pool if i.name == "FRAGMENT OF BLOSSOM"]
+        to_cut = min(overflow, len(fragments))
+        for item in fragments[:to_cut]:
+            remove_specific_item(item_pool, item)
+        options = multiworld.worlds[player].options
+        options.blossom_fragments_total.value = max(0, options.blossom_fragments_total.value - to_cut)
+        if options.blossom_fragments_required.value > options.blossom_fragments_total.value:
+            options.blossom_fragments_required.value = options.blossom_fragments_total.value
+        logging.warning(f"Not enough locations for all progression items. Removed {to_cut} FRAGMENT OF BLOSSOM "
+                        f"(total now {options.blossom_fragments_total.value}, required {options.blossom_fragments_required.value}).")
+        if overflow > to_cut:
+            raise OptionError(f"Too many classes excluded for the enabled locations: {overflow - to_cut} progression items "
+                              f"still have nowhere to go. Include more classes or enable OSTsanity/Cursanity.")
 
     return item_pool
 
